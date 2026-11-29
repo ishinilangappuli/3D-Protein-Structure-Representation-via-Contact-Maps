@@ -5,9 +5,6 @@ import pandas as pd
 
 from Bio.PDB import MMCIF2Dict
 
-# =====================================================
-# 1. PATHS
-# =====================================================
 
 BASE_DIR = "ecoli_dataset"
 
@@ -42,9 +39,6 @@ FASTA_PATH = os.path.join(
 
 os.makedirs(SEQUENCE_DIR, exist_ok=True)
 
-# =====================================================
-# 2. HELPER FUNCTIONS
-# =====================================================
 
 def get_list(value):
     if isinstance(value, list):
@@ -69,9 +63,6 @@ def clean_sequence(sequence):
 
     return sequence
 
-# =====================================================
-# 3. LOAD REPORTS
-# =====================================================
 
 if not os.path.exists(DOWNLOAD_REPORT):
     raise FileNotFoundError(DOWNLOAD_REPORT)
@@ -82,7 +73,6 @@ if not os.path.exists(VALIDATION_REPORT):
 download_df = pd.read_csv(DOWNLOAD_REPORT)
 validation_df = pd.read_csv(VALIDATION_REPORT)
 
-# Only use successfully validated entities.
 valid_entities = validation_df[
     validation_df["STATUS"] == "OK"
 ].copy()
@@ -94,9 +84,6 @@ print("======================================")
 print("Downloaded entities:", len(download_df))
 print("Validated entities:", len(valid_entities))
 
-# =====================================================
-# 4. EXTRACT SEQUENCES
-# =====================================================
 
 sequence_records = []
 
@@ -180,9 +167,6 @@ for index, row in valid_entities.iterrows():
             "STATUS": "ERROR"
         })
 
-# =====================================================
-# 5. CREATE SEQUENCE DATAFRAME
-# =====================================================
 
 sequence_df = pd.DataFrame(sequence_records)
 
@@ -195,9 +179,6 @@ if successful_sequences.empty:
         "No protein sequences were successfully extracted."
     )
 
-# =====================================================
-# 6. IDENTIFY EXACT DUPLICATES
-# =====================================================
 
 successful_sequences["SEQUENCE_GROUP"] = (
     successful_sequences
@@ -233,9 +214,6 @@ successful_sequences["DUPLICATE_STATUS"] = (
     })
 )
 
-# =====================================================
-# 7. COMBINE SUCCESSFUL AND FAILED RECORDS
-# =====================================================
 
 failed_sequences = sequence_df[
     sequence_df["STATUS"] != "OK"
@@ -257,9 +235,6 @@ final_df.to_csv(
     index=False
 )
 
-# =====================================================
-# 8. SAVE UNIQUE PROTEIN LIST
-# =====================================================
 
 unique_df = successful_sequences[
     successful_sequences["IS_UNIQUE"]
@@ -270,9 +245,6 @@ unique_df.to_csv(
     index=False
 )
 
-# =====================================================
-# 9. SAVE FASTA FILE
-# =====================================================
 
 with open(FASTA_PATH, "w") as fasta_file:
 
@@ -289,9 +261,6 @@ with open(FASTA_PATH, "w") as fasta_file:
                 sequence[start:start + 60] + "\n"
             )
 
-# =====================================================
-# 10. FINAL SUMMARY
-# =====================================================
 
 total_entities = len(sequence_df)
 successful_count = len(successful_sequences)
