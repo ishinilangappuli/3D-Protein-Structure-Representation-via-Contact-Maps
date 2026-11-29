@@ -8,9 +8,6 @@ import pandas as pd
 from Bio.PDB import MMCIFParser, MMCIF2Dict
 from Bio.PDB.PDBExceptions import PDBConstructionWarning
 
-# =====================================================
-# 1. PATHS AND SETTINGS
-# =====================================================
 
 BASE_DIR = "ecoli_dataset"
 
@@ -32,17 +29,13 @@ os.makedirs(COORDINATE_DIR, exist_ok=True)
 
 warnings.simplefilter("ignore", PDBConstructionWarning)
 
-# Use label_asym_id as the chain identifier.
+# Use label_asym_id as the chain identifier
 parser = MMCIFParser(
     QUIET=True,
     auth_chains=False,
     auth_residues=True
 )
 
-
-# =====================================================
-# 2. HELPER FUNCTION
-# =====================================================
 
 def to_list(value):
     """Convert an MMCIF dictionary value into a list."""
@@ -59,9 +52,6 @@ def safe_filename(value):
     return re.sub(r"[^A-Za-z0-9_-]", "_", str(value))
 
 
-# =====================================================
-# 3. READ DOWNLOADED ENTITY REPORT
-# =====================================================
 
 if not os.path.exists(REPORT_PATH):
     raise FileNotFoundError(
@@ -89,10 +79,6 @@ print("======================================")
 
 print("Protein entities in report:", len(entities_df))
 
-
-# =====================================================
-# 4. PROCESS EACH PROTEIN ENTITY
-# =====================================================
 
 results = []
 
@@ -124,20 +110,12 @@ for index, row in entities_df.iterrows():
     }
 
     try:
-
-        # ---------------------------------------------
-        # Check CIF file
-        # ---------------------------------------------
-
+        
         if not os.path.exists(cif_path):
             result["STATUS"] = "FILE_NOT_FOUND"
             results.append(result)
             print("File not found.")
             continue
-
-        # ---------------------------------------------
-        # Read CIF metadata
-        # ---------------------------------------------
 
         cif_dict = MMCIF2Dict.MMCIF2Dict(cif_path)
 
@@ -162,10 +140,7 @@ for index, row in entities_df.iterrows():
             print("No matching chain found.")
             continue
 
-        # ---------------------------------------------
-        # Parse 3D structure
-        # ---------------------------------------------
-
+        
         structure = parser.get_structure(
             pdb_id,
             cif_path
@@ -173,10 +148,9 @@ for index, row in entities_df.iterrows():
 
         model = structure[0]
 
-        # ---------------------------------------------
-        # Find C-alpha coordinates for matching chains
-        # ---------------------------------------------
-
+       
+       # Find C-alpha coordinates for matching chains
+     
         chain_candidates = []
 
         for chain_id in matching_chains:
@@ -227,10 +201,7 @@ for index, row in entities_df.iterrows():
             print("No C-alpha coordinates found.")
             continue
 
-        # ---------------------------------------------
-        # Select the chain with the most C-alpha atoms
-        # ---------------------------------------------
-
+        
         selected_chain = max(
             chain_candidates,
             key=lambda item: len(item["coordinates"])
@@ -242,10 +213,7 @@ for index, row in entities_df.iterrows():
 
         number_of_ca = len(coords)
 
-        # ---------------------------------------------
-        # Validate coordinate matrix
-        # ---------------------------------------------
-
+        
         if coords.shape != (number_of_ca, 3):
             result["STATUS"] = "INVALID_COORDINATE_SHAPE"
             results.append(result)
@@ -258,10 +226,7 @@ for index, row in entities_df.iterrows():
             print("Non-finite coordinate values.")
             continue
 
-        # ---------------------------------------------
-        # Save coordinates
-        # ---------------------------------------------
-
+       
         coordinate_data = pd.DataFrame({
             "Residue_Number": selected_chain["residue_numbers"],
             "Insertion_Code": selected_chain["insertion_codes"],
@@ -286,10 +251,7 @@ for index, row in entities_df.iterrows():
             index=False
         )
 
-        # ---------------------------------------------
-        # Record results
-        # ---------------------------------------------
-
+       
         result["CHAIN_ID"] = chain_id
         result["NUMBER_OF_CA_ATOMS"] = number_of_ca
         result["NUMBER_OF_RESIDUES"] = number_of_ca
@@ -317,10 +279,6 @@ for index, row in entities_df.iterrows():
         print("Processing error:", error)
 
 
-# =====================================================
-# 5. SAVE VALIDATION SUMMARY
-# =====================================================
-
 summary_df = pd.DataFrame(results)
 
 summary_df.to_csv(
@@ -328,10 +286,6 @@ summary_df.to_csv(
     index=False
 )
 
-
-# =====================================================
-# 6. FINAL STATISTICS
-# =====================================================
 
 successful = (summary_df["STATUS"] == "OK").sum()
 
