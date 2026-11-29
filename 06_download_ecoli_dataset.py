@@ -5,9 +5,6 @@ import random
 import requests
 import pandas as pd
 
-# ==================================================
-# SETTINGS
-# ==================================================
 
 TAXONOMY_ID = 562
 NUMBER_OF_PROTEINS = 60
@@ -25,9 +22,6 @@ session.headers.update({
     "User-Agent": "EcoliProteinResearch/1.0"
 })
 
-# ==================================================
-# STEP 1: SEARCH RCSB
-# ==================================================
 
 search_url = (
     "https://search.rcsb.org/rcsbsearch/v2/query"
@@ -98,9 +92,6 @@ if len(entity_ids) < NUMBER_OF_PROTEINS:
         "Check the RCSB search results."
     )
 
-# ==================================================
-# STEP 2: RANDOM SELECTION
-# ==================================================
 
 rng = random.Random(RANDOM_SEED)
 
@@ -111,7 +102,6 @@ selected_entities = rng.sample(
 
 print("\nSelected protein entities:", len(selected_entities))
 
-# Each entity ID looks like PDB_ID_ENTITY_ID
 selected_records = []
 
 for entity_key in selected_entities:
@@ -126,9 +116,6 @@ for entity_key in selected_entities:
 
 selected_df = pd.DataFrame(selected_records)
 
-# ==================================================
-# STEP 3: DOWNLOAD UNIQUE CIF FILES
-# ==================================================
 
 unique_pdb_ids = sorted(
     selected_df["PDB_ID"].unique()
@@ -203,9 +190,6 @@ for index, pdb_id in enumerate(unique_pdb_ids, start=1):
 
     time.sleep(0.3)
 
-# ==================================================
-# STEP 4: CREATE METADATA REPORT
-# ==================================================
 
 selected_df["FILE"] = selected_df["PDB_ID"].apply(
     lambda x: f"{x}.cif"
@@ -225,9 +209,6 @@ selected_df.to_csv(
     index=False
 )
 
-# ==================================================
-# FINAL SUMMARY
-# ==================================================
 
 successful = selected_df["STATUS"].isin(
     ["Downloaded", "Already downloaded"]
