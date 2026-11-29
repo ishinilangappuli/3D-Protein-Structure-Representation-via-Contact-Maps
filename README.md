@@ -98,8 +98,6 @@ Run the scripts from the repository root, in this order:
 | `11_plot_reconstruction_results.py` | Generate summary plots. |
 | `12_visualize_3d_reconstructions.py` | Generate original-versus-reconstructed 3D comparison figures. |
 
-The later analysis scripts derive the project root from their own file location, so the repository can be placed in a different directory without editing an absolute Windows path. Run scripts from the repository root so the earlier scripts' relative input/output folders resolve consistently.
-
 ## Installation
 
 Python 3.9 or later is recommended.
@@ -135,8 +133,6 @@ python 10_aggregate_reconstruction_statistics.py
 python 11_plot_reconstruction_results.py
 python 12_visualize_3d_reconstructions.py
 ```
-
-The dataset download requires an internet connection to access the RCSB PDB services. The scripts create their output directories when needed. The downloaded dataset and generated results are not required to be committed to GitHub; preserve the CSV reports and figures separately when preparing the final research report.
 
 ## Scientific results
 
