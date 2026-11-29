@@ -9,10 +9,6 @@ from scipy.sparse.csgraph import shortest_path, connected_components
 from scipy.stats import pearsonr, spearmanr
 
 
-# ============================================================
-# 1. PROJECT SETTINGS
-# ============================================================
-
 PROJECT_DIR = Path(
     r"C:\Users\ishin\OneDrive\Desktop\Complex_Networks"
     r"\3D-Protein-Structure-Representation-via-Contact-Maps"
@@ -43,10 +39,6 @@ RECONSTRUCTION_DIR.mkdir(exist_ok=True)
 THRESHOLD = 8.0
 DIMENSIONS = 3
 
-
-# ============================================================
-# 2. HELPER FUNCTIONS
-# ============================================================
 
 def find_column(df, possible_names):
     """
@@ -99,7 +91,7 @@ def get_coordinate_file(entity_key, validation_df):
                 if candidate.exists():
                     return candidate
 
-    # Fallback: search by entity key
+    # search by entity key
     matches = list(
         COORDINATE_DIR.glob(f"*{entity_key}*.csv")
     )
@@ -114,8 +106,7 @@ def get_coordinate_file(entity_key, validation_df):
 def load_coordinates(csv_file):
 
     df = pd.read_csv(csv_file)
-
-    # Normalize column names
+    
     df.columns = df.columns.str.strip()
 
     required = [
@@ -134,8 +125,7 @@ def load_coordinates(csv_file):
             f"Missing columns: {missing}. "
             f"Available: {list(df.columns)}"
         )
-
-    # Extract coordinates
+    
     df = df.dropna(subset=required).reset_index(drop=True)
 
     coordinates = df[
@@ -147,8 +137,7 @@ def load_coordinates(csv_file):
 
     if not np.isfinite(coordinates).all():
         raise ValueError("Invalid coordinate values.")
-
-    # Residue labels
+    
     residue_labels = (
         df["Residue_Number"].astype(str)
         + "_"
@@ -158,10 +147,7 @@ def load_coordinates(csv_file):
     return coordinates, residue_labels
 
 
-
-# ============================================================
-# 3. CONTACT MAP GENERATION
-# ============================================================
+# CONTACT MAP GENERATION
 
 def generate_contact_map(coordinates):
 
@@ -180,15 +166,12 @@ def generate_contact_map(coordinates):
     return distance_matrix, contact_map
 
 
-# ============================================================
 # 4. SHREC3D-STYLE RECONSTRUCTION
-# ============================================================
 
 def reconstruct_structure(contact_map):
 
     number_of_residues = contact_map.shape[0]
-
-    # Check whether the contact network is connected
+    
     number_of_components, labels = connected_components(
         contact_map,
         directed=False,
@@ -257,30 +240,22 @@ def reconstruct_structure(contact_map):
     return reconstructed_coordinates
 
 
-# ============================================================
-# 5. STRUCTURE COMPARISON
-# ============================================================
-
 
 def compare_structures(original, reconstructed):
 
-    # --------------------------------------------------------
-    # A. Calculate pairwise distance matrices
-    # --------------------------------------------------------
-
+    # Calculate pairwise distance matrices
+    
     original_distances = cdist(original, original)
     reconstructed_distances = cdist(reconstructed, reconstructed)
-
-    # Use unique residue pairs only
+    
     upper_indices = np.triu_indices(len(original), k=1)
 
     true_values = original_distances[upper_indices]
     reconstructed_values = reconstructed_distances[upper_indices]
 
-    # --------------------------------------------------------
-    # B. Calculate correlations
-    # --------------------------------------------------------
-
+    
+    # Calculate correlations
+    
     pearson_r, pearson_p = pearsonr(
         true_values,
         reconstructed_values
@@ -291,10 +266,9 @@ def compare_structures(original, reconstructed):
         reconstructed_values
     )
 
-    # --------------------------------------------------------
-    # C. Pairwise-distance scale adjustment
-    # --------------------------------------------------------
 
+    # Pairwise-distance scale adjustment
+    
     denominator = np.sum(reconstructed_values ** 2)
 
     if denominator == 0:
@@ -316,9 +290,8 @@ def compare_structures(original, reconstructed):
         np.mean((true_values - scaled_values) ** 2)
     )
 
-    # --------------------------------------------------------
-    # D. Coordinate alignment (rotation/reflection + scale)
-    # --------------------------------------------------------
+    
+    # Coordinate alignment (rotation/reflection + scale)
 
     original_centered = original - np.mean(original, axis=0)
 
@@ -330,7 +303,7 @@ def compare_structures(original, reconstructed):
 
     U, singular_values, Vt = np.linalg.svd(covariance)
 
-    # Allow reflection because MDS has mirror ambiguity
+    # reflection (because MDS has mirror ambiguity)
     rotation = U @ Vt
 
     coordinate_denominator = np.sum(reconstructed_centered ** 2)
@@ -356,9 +329,6 @@ def compare_structures(original, reconstructed):
         )
     )
 
-    # --------------------------------------------------------
-    # E. Return results
-    # --------------------------------------------------------
 
     return {
         "Pearson_correlation": pearson_r,
@@ -375,9 +345,6 @@ def compare_structures(original, reconstructed):
     }
 
 
-# ============================================================
-# 6. LOAD DATASET
-# ============================================================
 
 print("\nLoading E. coli protein dataset...")
 
@@ -406,7 +373,6 @@ if unique_col is None:
 if entity_key_col is None:
     raise ValueError("ENTITY_KEY column not found.")
 
-# Select exact-sequence-unique proteins
 unique_df[unique_col] = (
     unique_df[unique_col]
     .astype(str)
@@ -418,7 +384,6 @@ unique_df = unique_df[
     unique_df[unique_col].isin(["true", "1", "yes"])
 ].copy()
 
-# Use the representative entity key when available
 if representative_col is not None:
 
     unique_df["_PROCESS_KEY"] = (
@@ -445,9 +410,6 @@ print(f"Unique proteins selected: {len(unique_df)}")
 print(f"Contact threshold: {THRESHOLD} Å")
 
 
-# ============================================================
-# 7. BATCH PROCESSING
-# ============================================================
 
 results = []
 
@@ -466,11 +428,7 @@ for index, row in unique_df.iterrows():
     }
 
     try:
-
-        # ----------------------------------------------------
-        # Find and load coordinate CSV
-        # ----------------------------------------------------
-
+        
         coordinate_file = get_coordinate_file(
             entity_key,
             validation_df
@@ -487,10 +445,9 @@ for index, row in unique_df.iterrows():
 
         number_of_residues = len(original_coordinates)
 
-        # ----------------------------------------------------
+       
         # Generate contact map
-        # ----------------------------------------------------
-
+        
         distance_matrix, contact_map = generate_contact_map(
             original_coordinates
         )
@@ -515,8 +472,7 @@ for index, row in unique_df.iterrows():
             "Number_of_contacts": number_of_contacts,
             "Contact_density": contact_density
         })
-
-        # Save contact map
+        
         contact_df = pd.DataFrame(
             contact_map,
             index=residue_labels,
@@ -532,10 +488,9 @@ for index, row in unique_df.iterrows():
 
         contact_df.to_csv(contact_file)
 
-        # ----------------------------------------------------
-        # Reconstruct 3D structure
-        # ----------------------------------------------------
-
+        
+        # 3D structure reconstruction
+        
         reconstructed_coordinates = reconstruct_structure(
             contact_map
         )
@@ -561,10 +516,7 @@ for index, row in unique_df.iterrows():
             index=False
         )
 
-        # ----------------------------------------------------
-        # Compare original and reconstructed structures
-        # ----------------------------------------------------
-
+        
         comparison = compare_structures(
             original_coordinates,
             reconstructed_coordinates
@@ -623,10 +575,6 @@ for index, row in unique_df.iterrows():
     results.append(result)
 
 
-# ============================================================
-# 8. SAVE FINAL SUMMARY
-# ============================================================
-
 summary_df = pd.DataFrame(results)
 
 summary_file = (
@@ -639,11 +587,7 @@ summary_df.to_csv(
 )
 
 
-# ============================================================
-# 9. FINAL REPORT
-# ============================================================
-
-print("\n" + "=" * 60)
+print("\n" + "\n" )
 print("BATCH PROCESSING COMPLETED")
 print("=" * 60)
 
