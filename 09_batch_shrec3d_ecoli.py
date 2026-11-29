@@ -484,7 +484,7 @@ for index, row in unique_df.iterrows():
         )
 
         contact_df.to_csv(contact_file)
-
+        
         
         # 3D structure reconstruction
         
