@@ -81,7 +81,6 @@ plt.show()
 
 
 # PEARSON CORRELATION VS ALIGNED RMSD
-
 plt.figure(figsize=(8, 5))
 
 plt.scatter(
