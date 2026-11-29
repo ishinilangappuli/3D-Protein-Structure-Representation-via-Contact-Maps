@@ -4,7 +4,7 @@
 
 This project investigates how much information about a protein's three-dimensional (3D) Cα backbone can be recovered from a binary residue contact map. A set of *Escherichia coli* protein structures is retrieved from the RCSB Protein Data Bank (PDB), converted into Cα coordinate traces, represented as contact networks, and reconstructed using a ShRec3D-style shortest-path and classical multidimensional scaling (MDS) procedure. Reconstructed structures are compared with their corresponding experimental coordinate traces.
 
-The analysis is a **structure-reconstruction and validation experiment**: the contact maps are generated from experimentally determined structures, and the reconstructed coordinates are compared with those same structures. It is not a de novo protein-folding or structure-prediction method.
+The analysis is a **structure-reconstruction and validation experiment**: the contact maps are generated from experimentally determined structures, and the reconstructed coordinates are compared with those same structures. 
 
 ## Research objectives
 
