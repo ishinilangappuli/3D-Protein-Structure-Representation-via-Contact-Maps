@@ -3,10 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-PROJECT_DIR = Path(
-    r"C:\Users\ishin\OneDrive\Desktop\Complex_Networks"
-    r"\3D-Protein-Structure-Representation-via-Contact-Maps"
-)
+PROJECT_DIR = Path(__file__).resolve().parent
 
 RESULTS_DIR = PROJECT_DIR / "results_ecoli_8A"
 
