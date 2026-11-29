@@ -15,10 +15,6 @@ SUMMARY_FILE = RESULTS_DIR / "ecoli_shrec3d_8A_summary.csv"
 PLOT_DIR = RESULTS_DIR / "plots"
 PLOT_DIR.mkdir(exist_ok=True)
 
-# ============================================================
-# 2. LOAD SUCCESSFUL RECONSTRUCTIONS
-# ============================================================
-
 df = pd.read_csv(SUMMARY_FILE)
 
 successful = df[df["Status"] == "OK"].copy()
@@ -28,9 +24,8 @@ print("SUCCESSFUL RECONSTRUCTIONS:", len(successful))
 print("DISCONNECTED STRUCTURES:",
       (df["Status"] == "DISCONNECTED").sum())
 
-# ============================================================
-# 3. PEARSON CORRELATION HISTOGRAM
-# ============================================================
+
+# PEARSON CORRELATION HISTOGRAM
 
 plt.figure(figsize=(8, 5))
 
@@ -55,9 +50,8 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "01_pearson_distribution.png", dpi=300)
 plt.show()
 
-# ============================================================
-# 4. ALIGNED RMSD HISTOGRAM
-# ============================================================
+
+# ALIGNED RMSD HISTOGRAM
 
 plt.figure(figsize=(8, 5))
 
@@ -88,9 +82,8 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "02_aligned_RMSD_distribution.png", dpi=300)
 plt.show()
 
-# ============================================================
-# 5. PEARSON CORRELATION VS ALIGNED RMSD
-# ============================================================
+
+# PEARSON CORRELATION VS ALIGNED RMSD
 
 plt.figure(figsize=(8, 5))
 
@@ -107,9 +100,6 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "03_correlation_vs_RMSD.png", dpi=300)
 plt.show()
 
-# ============================================================
-# 6. ALIGNED RMSD FOR EACH PROTEIN
-# ============================================================
 
 rmsd_data = successful.sort_values(
     "Aligned_RMSD_A",
