@@ -16,7 +16,6 @@ SUMMARY_FILE = (
 
 df = pd.read_csv(SUMMARY_FILE)
 
-# Keep successfully reconstructed proteins
 successful = df[df["Status"] == "OK"].copy()
 
 metrics = [
