@@ -9,10 +9,7 @@ from scipy.sparse.csgraph import shortest_path, connected_components
 from scipy.stats import pearsonr, spearmanr
 
 
-PROJECT_DIR = Path(
-    r"C:\Users\ishin\OneDrive\Desktop\Complex_Networks"
-    r"\3D-Protein-Structure-Representation-via-Contact-Maps"
-)
+PROJECT_DIR = Path(__file__).resolve().parent
 
 DATASET_DIR = PROJECT_DIR / "ecoli_dataset"
 
