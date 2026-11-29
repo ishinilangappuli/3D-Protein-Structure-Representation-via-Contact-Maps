@@ -479,7 +479,7 @@ visualization_df.to_csv(
 
 print("\n" + "\n")
 print("3D VISUALISATION COMPLETED")
-print("=" * 60)
+print("=" * 50)
 
 print(
     visualization_df["Status"].value_counts(dropna=False)
