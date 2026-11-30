@@ -98,7 +98,6 @@ Run the scripts from the repository root, in this order:
 | `11_plot_reconstruction_results.py` | Generate summary plots. |
 | `12_visualize_3d_reconstructions.py` | Generate original-versus-reconstructed 3D comparison figures. |
 
-
 ## Scientific results
 
 In the recorded run, the workflow began with **60 selected *E. coli* protein entities**, corresponding to **56 distinct mmCIF structure files**. Following coordinate validation and exact-sequence deduplication, **54 unique protein entries** were successfully reconstructed and visualised. The 3D visualisation status report recorded 54 successful figures and no visualisation failures for those successful reconstructions.
