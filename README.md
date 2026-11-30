@@ -98,41 +98,6 @@ Run the scripts from the repository root, in this order:
 | `11_plot_reconstruction_results.py` | Generate summary plots. |
 | `12_visualize_3d_reconstructions.py` | Generate original-versus-reconstructed 3D comparison figures. |
 
-## Installation
-
-Python 3.9 or later is recommended.
-
-Create and activate a virtual environment, then install the dependencies:
-
-```bash
-python -m venv .venv
-```
-
-Windows:
-
-```powershell
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-macOS / Linux:
-
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Run the workflow scripts in the order listed above:
-
-```bash
-python 06_download_ecoli_dataset.py
-python 07_validate_extract_coordinates.py
-python 08_sequence_deduplication.py
-python 09_batch_shrec3d_ecoli.py
-python 10_aggregate_reconstruction_statistics.py
-python 11_plot_reconstruction_results.py
-python 12_visualize_3d_reconstructions.py
-```
 
 ## Scientific results
 
