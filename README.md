@@ -137,6 +137,6 @@ The selection script uses random seed 42. For reproducible reporting, retain the
 
 ## Author
 
-**Ishini Naynathara Langappuli**
+**Ishini Nayanathara Langappuli**
 
 Research project: *3D Protein Structure Representation via Contact Maps*
