@@ -119,10 +119,12 @@ if len(entity_ids) < NUMBER_OF_PROTEINS:
 
 rng = random.Random(RANDOM_SEED)
 
+# Use a fixed random permutation so the 500-protein sample is a subset
+# of the 1,000-protein sample when both use the same search results and seed.
 selected_entities = rng.sample(
     entity_ids,
-    NUMBER_OF_PROTEINS
-)
+    len(entity_ids)
+)[:NUMBER_OF_PROTEINS]
 
 print("\nSelected protein entities:", len(selected_entities))
 
