@@ -7,8 +7,8 @@ import pandas as pd
 
 
 TAXONOMY_ID = 562
-NUMBER_OF_PROTEINS = 60
-RANDOM_SEED = 42
+NUMBER_OF_PROTEINS = int(os.getenv("NUMBER_OF_PROTEINS", "500"))
+RANDOM_SEED = int(os.getenv("RANDOM_SEED", "42"))
 
 BASE_DIR = "ecoli_dataset"
 CIF_DIR = os.path.join(BASE_DIR, "cif_files")
@@ -65,24 +65,48 @@ query = {
 
 print("Searching RCSB for E. coli proteins...")
 
-response = session.post(
-    search_url,
-    json=query,
-    timeout=90
-)
+# Retrieve every page returned by the RCSB search rather than silently
+# sampling only the first 10,000 hits.
+page_size = query["request_options"]["paginate"]["rows"]
+entity_id_set = set()
+page_start = 0
 
-if response.status_code != 200:
-    print("HTTP Status:", response.status_code)
-    print("RCSB Error Message:")
-    print(response.text)
-    raise SystemExit("RCSB search request failed.")
+while True:
+    query["request_options"]["paginate"]["start"] = page_start
 
-search_data = response.json()
+    response = session.post(
+        search_url,
+        json=query,
+        timeout=90
+    )
 
-entity_ids = sorted(set(
-    item["identifier"]
-    for item in search_data.get("result_set", [])
-))
+    if response.status_code != 200:
+        print("HTTP Status:", response.status_code)
+        print("RCSB Error Message:")
+        print(response.text)
+        raise SystemExit("RCSB search request failed.")
+
+    page_data = response.json()
+    page_results = page_data.get("result_set", [])
+
+    if not page_results:
+        break
+
+    entity_id_set.update(
+        item["identifier"] for item in page_results
+    )
+
+    print(
+        f"Retrieved {len(entity_id_set)} entities "
+        f"(page starting at {page_start})"
+    )
+
+    if len(page_results) < page_size:
+        break
+
+    page_start += page_size
+
+entity_ids = sorted(entity_id_set)
 
 print("Protein entities found:", len(entity_ids))
 
@@ -95,10 +119,12 @@ if len(entity_ids) < NUMBER_OF_PROTEINS:
 
 rng = random.Random(RANDOM_SEED)
 
+# Use a fixed random permutation so the 500-protein sample is a subset
+# of the 1,000-protein sample when both use the same search results and seed.
 selected_entities = rng.sample(
     entity_ids,
-    NUMBER_OF_PROTEINS
-)
+    len(entity_ids)
+)[:NUMBER_OF_PROTEINS]
 
 print("\nSelected protein entities:", len(selected_entities))
 

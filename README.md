@@ -135,6 +135,42 @@ The main generated folders are:
 
 The selection script uses random seed 42. For reproducible reporting, retain the RCSB download report, coordinate-validation report, deduplication report, per-protein reconstruction summary, aggregate statistics, and generated figures from the same run. RCSB entries and metadata can change, so the exact downloaded files and reports are the definitive record of a particular analysis.
 
+## Expanded dataset run (supervisor request)
+
+The original dataset downloader selected 60 entities. For the larger follow-up
+analysis, the selection size is configurable through the `NUMBER_OF_PROTEINS`
+environment variable (default: 500) and the deterministic sampling seed through
+`RANDOM_SEED` (default: 42). Begin with 500 candidates; increase to 1000 after
+checking download/validation yield and runtime.
+
+Run the existing pipeline in this order from the repository root:
+
+```bash
+# macOS/Linux
+NUMBER_OF_PROTEINS=500 python 06_download_ecoli_dataset.py
+python 07_validate_extract_coordinates.py
+python 08_sequence_deduplication.py
+python 09_batch_shrec3d_ecoli.py
+python 10_aggregate_reconstruction_statistics.py
+python 11_plot_reconstruction_results.py
+python 13_export_reconstruction_scores.py
+```
+
+On Windows PowerShell, set the variable first:
+```powershell
+$env:NUMBER_OF_PROTEINS = "500"
+python 06_download_ecoli_dataset.py
+```
+
+The reconstruction script now requests only the three largest MDS eigenpairs
+rather than calculating the full eigenspectrum. This reduces the eigensolver
+workload for larger proteins while retaining the same classical-MDS formulation.
+The final score CSV contains raw Pearson correlation and aligned RMSD alongside
+a transparent cohort-relative composite score (equal-weight percentile ranks).
+The composite is for ranking within this dataset, not an absolute correctness
+threshold; the RMSD-versus-correlation scatter plot should be inspected before
+assigning good/bad reconstruction classes.
+
 ## Author
 
 **Ishini Nayanathara Langappuli**
