@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from scipy.spatial.distance import cdist, squareform
 from scipy.sparse.csgraph import shortest_path, connected_components
+from scipy.linalg import eigh
 from scipy.stats import pearsonr, spearmanr
 
 
@@ -208,16 +209,24 @@ def reconstruct_structure(contact_map):
         @ centering_matrix
     )
 
-    # Eigenvalue decomposition
-    eigenvalues, eigenvectors = np.linalg.eigh(gram_matrix)
+    # Compute only the three largest eigenpairs.
+    # This preserves the classical-MDS solution while avoiding a full
+    # eigen-decomposition of every dense N x N Gram matrix.
+    eigenvalues, eigenvectors = eigh(
+        gram_matrix,
+        subset_by_index=[
+            number_of_residues - DIMENSIONS,
+            number_of_residues - 1
+        ],
+        driver="evr",
+        check_finite=False
+    )
 
-    # Sort eigenvalues in descending order
-    order = np.argsort(eigenvalues)[::-1]
+    # scipy.linalg.eigh returns the selected eigenpairs in ascending order.
+    eigenvalues = eigenvalues[::-1]
+    eigenvectors = eigenvectors[:, ::-1]
 
-    eigenvalues = eigenvalues[order]
-    eigenvectors = eigenvectors[:, order]
-
-    # Keep the three largest positive eigenvalues
+    # The three largest eigenvalues must all be positive for a 3D embedding.
     positive_indices = np.where(eigenvalues > 1e-10)[0]
 
     if len(positive_indices) < DIMENSIONS:
@@ -225,10 +234,8 @@ def reconstruct_structure(contact_map):
             "Not enough positive eigenvalues for 3D reconstruction."
         )
 
-    selected_indices = positive_indices[:DIMENSIONS]
-
-    selected_values = eigenvalues[selected_indices]
-    selected_vectors = eigenvectors[:, selected_indices]
+    selected_values = eigenvalues[:DIMENSIONS]
+    selected_vectors = eigenvectors[:, :DIMENSIONS]
 
     reconstructed_coordinates = (
         selected_vectors @ np.diag(np.sqrt(selected_values))

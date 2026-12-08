@@ -7,8 +7,8 @@ import pandas as pd
 
 
 TAXONOMY_ID = 562
-NUMBER_OF_PROTEINS = 60
-RANDOM_SEED = 42
+NUMBER_OF_PROTEINS = int(os.getenv("NUMBER_OF_PROTEINS", "500"))
+RANDOM_SEED = int(os.getenv("RANDOM_SEED", "42"))
 
 BASE_DIR = "ecoli_dataset"
 CIF_DIR = os.path.join(BASE_DIR, "cif_files")
