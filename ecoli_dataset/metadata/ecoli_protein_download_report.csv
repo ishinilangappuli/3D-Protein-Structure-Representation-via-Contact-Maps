@@ -1,61 +1,61 @@
 PDB_ID,ENTITY_ID,ENTITY_KEY,FILE,STATUS
-1KH7,1,1KH7_1,1KH7.cif,Downloaded
-11KB,1,11KB_1,11KB.cif,Downloaded
-2IFE,1,2IFE_1,2IFE.cif,Downloaded
-2AJI,1,2AJI_1,2AJI.cif,Downloaded
+1KH7,1,1KH7_1,1KH7.cif,Already downloaded
+11KB,1,11KB_1,11KB.cif,Already downloaded
+2HTL,1,2HTL_1,2HTL.cif,Already downloaded
+2AA4,1,2AA4_1,2AA4.cif,Already downloaded
 28UH,50,28UH_50,28UH.cif,Already downloaded
-1O9W,1,1O9W_1,1O9W.cif,Downloaded
-1JQN,1,1JQN_1,1JQN.cif,Downloaded
-5JTE,14,5JTE_14,5JTE.cif,Downloaded
-1H9S,2,1H9S_2,1H9S.cif,Downloaded
-5T86,2,5T86_2,5T86.cif,Downloaded
-4V4G,29,4V4G_29,4V4G.cif,Downloaded
-1AAM,1,1AAM_1,1AAM.cif,Downloaded
-1A0O,1,1A0O_1,1A0O.cif,Downloaded
-1IDF,1,1IDF_1,1IDF.cif,Downloaded
-25RZ,2,25RZ_2,25RZ.cif,Downloaded
-28UK,8,28UK_8,28UK.cif,Downloaded
-4V7D,14,4V7D_14,4V7D.cif,Downloaded
-5VM2,1,5VM2_1,5VM2.cif,Downloaded
-12CF,1,12CF_1,12CF.cif,Downloaded
-5LZD,30,5LZD_30,5LZD.cif,Downloaded
-1XK7,1,1XK7_1,1XK7.cif,Downloaded
-5JOC,1,5JOC_1,5JOC.cif,Downloaded
-4V4A,39,4V4A_39,4V4A.cif,Downloaded
-28JU,5,28JU_5,28JU.cif,Downloaded
-4V55,40,4V55_40,4V55.cif,Downloaded
-5T4P,1,5T4P_1,5T4P.cif,Downloaded
-2J2Z,2,2J2Z_2,2J2Z.cif,Downloaded
-10ZD,52,10ZD_52,10ZD.cif,Downloaded
-1QX8,1,1QX8_1,1QX8.cif,Downloaded
-4V4G,4,4V4G_4,4V4G.cif,Downloaded
-3D4V,1,3D4V_1,3D4V.cif,Downloaded
-2IYN,1,2IYN_1,2IYN.cif,Downloaded
-1QF4,1,1QF4_1,1QF4.cif,Downloaded
-23WI,31,23WI_31,23WI.cif,Downloaded
-3C4M,1,3C4M_1,3C4M.cif,Downloaded
-1JQJ,2,1JQJ_2,1JQJ.cif,Downloaded
-1I8D,1,1I8D_1,1I8D.cif,Downloaded
-3VDB,1,3VDB_1,3VDB.cif,Downloaded
-1IX8,1,1IX8_1,1IX8.cif,Downloaded
-3JA1,38,3JA1_38,3JA1.cif,Downloaded
-3FKV,1,3FKV_1,3FKV.cif,Downloaded
-5WDT,30,5WDT_30,5WDT.cif,Downloaded
-2FWM,1,2FWM_1,2FWM.cif,Downloaded
-1BXI,2,1BXI_2,1BXI.cif,Downloaded
-4V5H,12,4V5H_12,4V5H.cif,Downloaded
-5GAG,11,5GAG_11,5GAG.cif,Downloaded
-1MDP,1,1MDP_1,1MDP.cif,Downloaded
-3UAG,1,3UAG_1,3UAG.cif,Downloaded
-1GAR,1,1GAR_1,1GAR.cif,Downloaded
-5LZA,30,5LZA_30,5LZA.cif,Already downloaded
-2PUR,1,2PUR_1,2PUR.cif,Downloaded
-3JCJ,23,3JCJ_23,3JCJ.cif,Downloaded
-5MDZ,24,5MDZ_24,5MDZ.cif,Downloaded
-1W7V,1,1W7V_1,1W7V.cif,Downloaded
-1F4H,1,1F4H_1,1F4H.cif,Downloaded
-1CF9,1,1CF9_1,1CF9.cif,Downloaded
+1O9W,1,1O9W_1,1O9W.cif,Already downloaded
+1JQN,1,1JQN_1,1JQN.cif,Already downloaded
+5IPN,3,5IPN_3,5IPN.cif,Already downloaded
+1H9S,2,1H9S_2,1H9S.cif,Already downloaded
+5T4O,3,5T4O_3,5T4O.cif,Already downloaded
+4V4A,50,4V4A_50,4V4A.cif,Already downloaded
+1AAM,1,1AAM_1,1AAM.cif,Already downloaded
+1A0O,1,1A0O_1,1A0O.cif,Already downloaded
+1IDF,1,1IDF_1,1IDF.cif,Already downloaded
+25RZ,2,25RZ_2,25RZ.cif,Already downloaded
+28UK,8,28UK_8,28UK.cif,Already downloaded
+4V7C,41,4V7C_41,4V7C.cif,Already downloaded
+5UZ4,11,5UZ4_11,5UZ4.cif,Already downloaded
+12CF,1,12CF_1,12CF.cif,Already downloaded
+5LZC,53,5LZC_53,5LZC.cif,Already downloaded
+1XK7,1,1XK7_1,1XK7.cif,Already downloaded
+5IPM,1,5IPM_1,5IPM.cif,Already downloaded
+4V4A,13,4V4A_13,4V4A.cif,Already downloaded
+28JU,5,28JU_5,28JU.cif,Already downloaded
+4V55,15,4V55_15,4V55.cif,Already downloaded
+5OFR,1,5OFR_1,5OFR.cif,Already downloaded
+2IS6,2,2IS6_2,2IS6.cif,Already downloaded
+10ZD,52,10ZD_52,10ZD.cif,Already downloaded
+1QX8,1,1QX8_1,1QX8.cif,Already downloaded
+4V4G,14,4V4G_14,4V4G.cif,Already downloaded
+3CMZ,1,3CMZ_1,3CMZ.cif,Already downloaded
+2IPO,1,2IPO_1,2IPO.cif,Already downloaded
+1QF4,1,1QF4_1,1QF4.cif,Already downloaded
+23WI,31,23WI_31,23WI.cif,Already downloaded
+3BZM,1,3BZM_1,3BZM.cif,Already downloaded
+1JQJ,2,1JQJ_2,1JQJ.cif,Already downloaded
+1I8D,1,1I8D_1,1I8D.cif,Already downloaded
+3U8P,1,3U8P_1,3U8P.cif,Already downloaded
+1IX8,1,1IX8_1,1IX8.cif,Already downloaded
+3JA1,10,3JA1_10,3JA1.cif,Already downloaded
+3EZB,1,3EZB_1,3EZB.cif,Already downloaded
+5VQ5,1,5VQ5_1,5VQ5.cif,Already downloaded
+2FMT,2,2FMT_2,2FMT.cif,Already downloaded
+1BXI,2,1BXI_2,1BXI.cif,Already downloaded
+4V5B,34,4V5B_34,4V5B.cif,Already downloaded
+5GAF,17,5GAF_17,5GAF.cif,Already downloaded
+1MDP,1,1MDP_1,1MDP.cif,Already downloaded
+3TOI,1,3TOI_1,3TOI.cif,Already downloaded
+1GAR,1,1GAR_1,1GAR.cif,Already downloaded
+5LJO,3,5LJO_3,5LJO.cif,Already downloaded
+2PJP,2,2PJP_2,2PJP.cif,Already downloaded
+3JA1,55,3JA1_55,3JA1.cif,Already downloaded
+5MDW,51,5MDW_51,5MDW.cif,Already downloaded
+1W7V,1,1W7V_1,1W7V.cif,Already downloaded
+1F4H,1,1F4H_1,1F4H.cif,Already downloaded
+1CF9,1,1CF9_1,1CF9.cif,Already downloaded
 28UJ,3,28UJ_3,28UJ.cif,Already downloaded
-2OQX,1,2OQX_1,2OQX.cif,Downloaded
-1GG1,1,1GG1_1,1GG1.cif,Downloaded
+2O5W,1,2O5W_1,2O5W.cif,Already downloaded
+1GG1,1,1GG1_1,1GG1.cif,Already downloaded
 28UL,10,28UL_10,28UL.cif,Already downloaded
