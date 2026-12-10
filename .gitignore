@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+
+ecoli_dataset/cif_files/
+
+results_ecoli_8A/contact_maps/
+results_ecoli_8A/reconstructed_coordinates/
+results_ecoli_8A/Copies of 500/
+results_ecoli_8A/3D_visualizations/*
+!results_ecoli_8A/3D_visualizations/3D_visualization_status.csv
