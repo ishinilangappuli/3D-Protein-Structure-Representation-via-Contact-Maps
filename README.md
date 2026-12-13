@@ -107,11 +107,22 @@ Classical Multidimensional Scaling is applied to embed the shortest-path distanc
 
 The double-centred matrix is calculated as:
 
-\[
-B=-\frac{1}{2}JD^{2}J
-\]
+$$
+B = -\frac{1}{2}JD^{2}J
+$$
 
-where \(D\) is the shortest-path distance matrix and \(J\) is the centring matrix.
+where:
+
+- $B$ is the double-centred matrix.
+- $D$ is the shortest-path distance matrix.
+- $D^2$ is the element-wise squared distance matrix.
+- $J$ is the centring matrix, defined as:
+
+$$
+J = I - \frac{1}{n}\mathbf{1}\mathbf{1}^{T}
+$$
+
+where $I$ is the identity matrix, $\mathbf{1}$ is a column vector of ones, and $n$ is the number of residues.
 
 The three largest positive eigenvalues and their corresponding eigenvectors are used to obtain the reconstructed three-dimensional coordinates.
 
