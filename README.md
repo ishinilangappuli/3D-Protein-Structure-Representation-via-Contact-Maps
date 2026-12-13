@@ -8,7 +8,7 @@ The analysis is a **structure-reconstruction and validation experiment**: the co
 
 ## Research objectives
 
-1. Assemble a reproducible sample of 60 *E. coli* protein polymer entities from the RCSB PDB.
+1. Assemble a reproducible expanded sample of 1,000 *E. coli* protein polymer entities from the RCSB PDB.
 2. Extract residue-level Cα coordinates from the experimental structural files.
 3. Build binary contact maps using one fixed distance threshold.
 4. Reconstruct 3D residue coordinates from contact-network graph distances.
@@ -17,21 +17,19 @@ The analysis is a **structure-reconstruction and validation experiment**: the co
 
 ## Dataset and selection
 
-The dataset script queries the RCSB Search API for experimental protein polymer entities whose source organism is *Escherichia coli*. The organism taxonomy identifier is 562. It selects 60 entity identifiers using Python's random number generator with seed 42, then downloads the corresponding mmCIF structure files. Several entities may belong to the same PDB entry, so the number of downloaded structure files can be smaller than the number of selected entities.
-
-The selected entities and download outcomes are recorded in `ecoli_dataset/metadata/ecoli_protein_download_report.csv`. The selection is reproducible for a fixed set and ordering of RCSB search results; the live RCSB database may change over time.
+The expanded experiment queries the RCSB Search API for experimental protein polymer entities whose source organism is *Escherichia coli* (taxonomy ID 562). The downloader selects 1,000 entities using random seed 42. The selected entities and download outcomes are recorded in `experiment_1000/ecoli_dataset/metadata/ecoli_protein_download_report.csv`. Multiple entities can share one mmCIF file, so the number of structure files is not expected to equal the number of selected entities. The RCSB result set can change over time; the downloaded report and structures are the definitive record of this run.
 
 ### Coordinate representation
 
 Coordinates are read from RCSB mmCIF files using Biopython. For each selected polymer entity, the script identifies its associated structural chain(s), extracts **Cα atoms from standard amino-acid residues**, and retains the longest matching chain candidate. Each retained Cα coordinate represents one residue. The resulting coordinate table contains residue number, insertion code, residue name, and X/Y/Z positions in ångströms.
 
-This is a Cα-backbone representation, not an all-atom representation. Water molecules and non-standard residues are excluded by the current extraction procedure. Coordinate validation outcomes are written to `ecoli_dataset/metadata/ecoli_coordinate_validation_summary.csv`.
+This is a Cα-backbone representation, not an all-atom representation. Water molecules and non-standard residues are excluded by the current extraction procedure. Coordinate validation outcomes for the expanded experiment are written to `experiment_1000/ecoli_dataset/metadata/ecoli_coordinate_validation_summary.csv`.
 
 ### Sequence deduplication
 
 Canonical polymer sequences are read from the mmCIF entity-polymer records. Exact duplicate sequences are grouped, and the first occurrence is retained as the representative for reconstruction. This avoids processing repeated identical sequences, but it is **not** a sequence-homology or structural-similarity clustering procedure: related but non-identical sequences can remain in the dataset.
 
-The unique-protein table and FASTA file are saved under `ecoli_dataset/metadata/` and `ecoli_dataset/sequences/`.
+For the expanded experiment, the unique-protein table and FASTA file are saved under `experiment_1000/ecoli_dataset/metadata/` and `experiment_1000/ecoli_dataset/sequences/`.
 
 ## Methodology
 
@@ -97,14 +95,21 @@ Run the scripts from the repository root, in this order:
 | `10_aggregate_reconstruction_statistics.py` | Calculate aggregate descriptive statistics for successful reconstructions. |
 | `11_plot_reconstruction_results.py` | Generate summary plots. |
 | `12_visualize_3d_reconstructions.py` | Generate original-versus-reconstructed 3D comparison figures. |
+| `13_export_reconstruction_scores.py` | Export a per-protein CSV containing reconstruction metrics and the cohort-relative score. |
 
 ## Scientific results
 
-In the recorded run, the workflow began with **60 selected *E. coli* protein entities**, corresponding to **56 distinct mmCIF structure files**. Following coordinate validation and exact-sequence deduplication, **54 unique protein entries** were successfully reconstructed and visualised. The 3D visualisation status report recorded 54 successful figures and no visualisation failures for those successful reconstructions.
+The expanded run selected **1,000 *E. coli* protein entities**. The download report records 771 newly downloaded and 229 already-downloaded entries. Coordinate validation succeeded for **990 entities**; **10** were classified as `LOW_CA_COUNT`. No coordinate-extraction failures were recorded. Exact-sequence deduplication of the 990 validated entries retained **449 unique sequence representatives** and identified **541 exact duplicates**. This is exact sequence deduplication, not homology clustering.
 
-Two candidate structures were excluded from successful reconstruction because their contact graphs were disconnected. The reconstruction and aggregate-statistics scripts explicitly distinguish these cases from successful structures; aggregate correlation and error summaries are calculated only for proteins with status `OK`.
+The reconstruction summary contains 449 representative proteins: **445 status-OK reconstructions** and **4 `DISCONNECTED` contact graphs**. Aggregate statistics are calculated only for the 445 successful reconstructions.
 
-The results demonstrate that the implemented pipeline can produce 3D Cα embeddings from threshold-derived contact networks for the successfully connected cases. The per-protein correlation, distance-error, and aligned-RMSD values should be interpreted together: high correlation indicates preservation of relative pairwise-distance patterns, while RMSD and scale-adjusted errors quantify geometric disagreement after alignment or scaling. The numerical aggregate values should be taken directly from `aggregate_reconstruction_statistics.csv` and `ecoli_shrec3d_8A_summary.csv` generated by the final run, rather than inferred from the number of successful reconstructions.
+For successful reconstructions, mean Pearson correlation was **0.9474** (median 0.9575; SD 0.0344; range 0.8022–0.9915), and mean Spearman correlation was **0.9502** (median 0.9565; SD 0.0272; range 0.8201–0.9889). Mean aligned RMSD was **5.85 Å** (median 4.80 Å; SD 3.51 Å; range 2.04–21.40 Å). Mean distance RMSE was **3.85 Å** (median 3.07 Å), and mean MAE was **2.95 Å** (median 2.35 Å).
+
+The Pearson-versus-RMSD analysis showed a moderate negative association (r = **−0.56**). Most proteins cluster at high correlation and lower RMSD, but the metrics do not produce a perfect good/bad separation. In particular, **20 successful proteins** have Pearson correlation ≥ 0.95 and aligned RMSD > 8 Å. Thus, high pairwise-distance correlation alone does not guarantee close coordinate-level reconstruction. The composite score in `reconstruction_scores.csv` is a cohort-relative ranking aid, not an absolute correctness threshold.
+
+## Expanded experiment folder layout
+
+The 1,000-entity experiment is isolated under `experiment_1000/`. Scripts 06–08 write dataset files and metadata there; scripts 09–13 write reconstruction results, plots, aggregate statistics, and scores under `experiment_1000/results_ecoli_8A/`. The repository-root `ecoli_dataset/` and `results_ecoli_8A/` folders are retained for the earlier 500-protein baseline. Keep these paths separate when running or comparing experiments.
 
 ## Limitations
 
@@ -122,14 +127,16 @@ The results demonstrate that the implemented pipeline can produce 3D Cα embeddi
 
 The main generated folders are:
 
-- `ecoli_dataset/cif_files/` — downloaded mmCIF structures.
-- `ecoli_dataset/coordinates/` — extracted Cα coordinate tables.
-- `ecoli_dataset/metadata/` — selection, validation, and deduplication reports.
-- `ecoli_dataset/sequences/` — sequence FASTA and related files.
-- `results_ecoli_8A/contact_maps/` — binary contact maps.
-- `results_ecoli_8A/reconstructed_coordinates/` — reconstructed and aligned coordinates.
-- `results_ecoli_8A/plots/` — statistical plots.
-- `results_ecoli_8A/3D_visualizations/` — 3D comparison figures and visualisation status report.
+- `ecoli_dataset/` and `results_ecoli_8A/` — retained earlier 500-protein baseline data and outputs.
+- `experiment_1000/ecoli_dataset/cif_files/` — mmCIF structures for the expanded 1,000-entity run.
+- `experiment_1000/ecoli_dataset/coordinates/` — validated Cα coordinate tables.
+- `experiment_1000/ecoli_dataset/metadata/` — download, validation, deduplication, and unique-protein reports.
+- `experiment_1000/ecoli_dataset/sequences/` — sequence FASTA and related files.
+- `experiment_1000/results_ecoli_8A/contact_maps/` — binary contact maps.
+- `experiment_1000/results_ecoli_8A/reconstructed_coordinates/` — reconstructed and aligned coordinates.
+- `experiment_1000/results_ecoli_8A/plots/` — statistical plots for the expanded run.
+- `experiment_1000/results_ecoli_8A/reconstruction_scores.csv` — per-protein reconstruction metrics and cohort-relative score.
+- `experiment_1000/results_ecoli_8A/aggregate_reconstruction_statistics.csv` — aggregate statistics for successful reconstructions.
 
 ## Reproducibility
 
@@ -137,17 +144,13 @@ The selection script uses random seed 42. For reproducible reporting, retain the
 
 ## Expanded dataset run (supervisor request)
 
-The original dataset downloader selected 60 entities. For the larger follow-up
-analysis, the selection size is configurable through the `NUMBER_OF_PROTEINS`
-environment variable (default: 500) and the deterministic sampling seed through
-`RANDOM_SEED` (default: 42). Begin with 500 candidates; increase to 1000 after
-checking download/validation yield and runtime.
+The original 500-protein baseline is retained in the repository-root dataset and results folders. The expanded experiment uses separate paths under `experiment_1000/` so its inputs and outputs do not overwrite the baseline. In this branch, the downloader selection size is configurable through `NUMBER_OF_PROTEINS` (default: 500) and the sampling seed through `RANDOM_SEED` (default: 42). The recorded expanded run used 1,000 entities.
 
 Run the existing pipeline in this order from the repository root:
 
 ```bash
 # macOS/Linux
-NUMBER_OF_PROTEINS=500 python 06_download_ecoli_dataset.py
+NUMBER_OF_PROTEINS=1000 python 06_download_ecoli_dataset.py
 python 07_validate_extract_coordinates.py
 python 08_sequence_deduplication.py
 python 09_batch_shrec3d_ecoli.py
@@ -158,15 +161,14 @@ python 13_export_reconstruction_scores.py
 
 On Windows PowerShell, set the variable first:
 ```powershell
-$env:NUMBER_OF_PROTEINS = "500"
+$env:NUMBER_OF_PROTEINS = "1000"
 python 06_download_ecoli_dataset.py
 ```
 
 The reconstruction script now requests only the three largest MDS eigenpairs
 rather than calculating the full eigenspectrum. This reduces the eigensolver
 workload for larger proteins while retaining the same classical-MDS formulation.
-The final score CSV contains raw Pearson correlation and aligned RMSD alongside
-a transparent cohort-relative composite score (equal-weight percentile ranks).
+The final score CSV is saved at `experiment_1000/results_ecoli_8A/reconstruction_scores.csv` and contains raw Pearson correlation and aligned RMSD alongside a cohort-relative composite score based on equal-weight percentile ranks.
 The composite is for ranking within this dataset, not an absolute correctness
 threshold; the RMSD-versus-correlation scatter plot should be inspected before
 assigning good/bad reconstruction classes.
