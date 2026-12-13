@@ -47,7 +47,7 @@ The reconstruction pipeline was applied to the 449 unique protein sequences.
 
 The reconstruction success rate was approximately 99.1% among the 449 unique sequence representatives.
 
-The four disconnected contact graphs were retained in the output as unsuccessful reconstruction cases.
+The output retained the four disconnected contact graphs as unsuccessful reconstruction cases.
 
 ## 3. Methodology
 
@@ -75,15 +75,15 @@ A binary contact map was constructed using an 8 Å Cα distance threshold.
 
 The contact matrix is defined as:
 
-\[
+$$
 C_{ij} =
 \begin{cases}
-1 & \text{if } d_{ij} < 8.0\ \text{Å}\\
-0 & \text{otherwise}
+1, & \text{if } d_{ij} < 8.0\,\text{\AA},\\
+0, & \text{otherwise}.
 \end{cases}
-\]
+$$
 
-where \(d_{ij}\) represents the Euclidean distance between residues \(i\) and \(j\).
+where $d_{ij}$ represents the Euclidean distance between residues $i$ and $j$.
 
 The matrix is symmetric, with zero diagonal entries.
 
