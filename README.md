@@ -366,8 +366,6 @@ Several limitations should be considered:
 - Protein chain selection and coordinate availability may influence the dataset.
 - The exported reconstruction score is relative to the selected dataset.
 
-Future work could investigate alternative contact thresholds, weighted contact maps, sequence-separation restrictions, and larger or independent protein datasets.
-
 ## 11. Conclusion
 
 This project developed and evaluated a computational pipeline for reconstructing three-dimensional protein structures from binary contact maps using graph shortest paths and classical Multidimensional Scaling.
