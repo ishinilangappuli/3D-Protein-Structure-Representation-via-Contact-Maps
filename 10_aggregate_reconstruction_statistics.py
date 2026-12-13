@@ -41,10 +41,10 @@ print("Disconnected:", (df["Status"] == "DISCONNECTED").sum())
 print("\nAGGREGATE RECONSTRUCTION STATISTICS")
 print(summary.round(4))
 
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 summary.to_csv(
-    PROJECT_DIR
-    / "results_ecoli_8A"
-    / "aggregate_reconstruction_statistics.csv"
+    OUTPUT_DIR / "aggregate_reconstruction_statistics.csv"
 )
 
 
