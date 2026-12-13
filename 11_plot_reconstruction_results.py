@@ -5,12 +5,14 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-RESULTS_DIR = PROJECT_DIR / "results_ecoli_8A"
+EXPERIMENT_DIR = PROJECT_DIR / "experiment_1000"
+
+RESULTS_DIR = EXPERIMENT_DIR / "results_ecoli_8A"
 
 SUMMARY_FILE = RESULTS_DIR / "ecoli_shrec3d_8A_summary.csv"
 
 PLOT_DIR = RESULTS_DIR / "plots"
-PLOT_DIR.mkdir(exist_ok=True)
+PLOT_DIR.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(SUMMARY_FILE)
 

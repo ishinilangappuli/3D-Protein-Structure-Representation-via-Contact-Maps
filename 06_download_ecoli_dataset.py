@@ -10,7 +10,7 @@ TAXONOMY_ID = 562
 NUMBER_OF_PROTEINS = int(os.getenv("NUMBER_OF_PROTEINS", "500"))
 RANDOM_SEED = int(os.getenv("RANDOM_SEED", "42"))
 
-BASE_DIR = "ecoli_dataset"
+BASE_DIR = os.path.join("experiment_1000", "ecoli_dataset")
 CIF_DIR = os.path.join(BASE_DIR, "cif_files")
 METADATA_DIR = os.path.join(BASE_DIR, "metadata")
 

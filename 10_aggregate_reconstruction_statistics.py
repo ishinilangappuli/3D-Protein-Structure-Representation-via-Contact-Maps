@@ -5,9 +5,12 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
+EXPERIMENT_DIR = PROJECT_DIR / "experiment_1000"
+
+OUTPUT_DIR = EXPERIMENT_DIR / "results_ecoli_8A"
+
 SUMMARY_FILE = (
-    PROJECT_DIR
-    / "results_ecoli_8A"
+    OUTPUT_DIR
     / "ecoli_shrec3d_8A_summary.csv"
 )
 

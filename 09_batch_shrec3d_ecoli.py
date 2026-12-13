@@ -12,7 +12,10 @@ from scipy.stats import pearsonr, spearmanr
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-DATASET_DIR = PROJECT_DIR / "ecoli_dataset"
+# Separate 1,000-protein experiment
+EXPERIMENT_DIR = PROJECT_DIR / "experiment_1000"
+
+DATASET_DIR = EXPERIMENT_DIR / "ecoli_dataset"
 
 COORDINATE_DIR = DATASET_DIR / "coordinates"
 METADATA_DIR = DATASET_DIR / "metadata"
@@ -25,14 +28,14 @@ VALIDATION_FILE = (
     METADATA_DIR / "ecoli_coordinate_validation_summary.csv"
 )
 
-OUTPUT_DIR = PROJECT_DIR / "results_ecoli_8A"
+OUTPUT_DIR = EXPERIMENT_DIR / "results_ecoli_8A"
 
 CONTACT_MAP_DIR = OUTPUT_DIR / "contact_maps"
 RECONSTRUCTION_DIR = OUTPUT_DIR / "reconstructed_coordinates"
 
-OUTPUT_DIR.mkdir(exist_ok=True)
-CONTACT_MAP_DIR.mkdir(exist_ok=True)
-RECONSTRUCTION_DIR.mkdir(exist_ok=True)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+CONTACT_MAP_DIR.mkdir(parents=True, exist_ok=True)
+RECONSTRUCTION_DIR.mkdir(parents=True, exist_ok=True)
 
 THRESHOLD = 8.0
 DIMENSIONS = 3

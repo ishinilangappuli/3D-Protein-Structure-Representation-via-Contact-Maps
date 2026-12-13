@@ -6,7 +6,7 @@ import pandas as pd
 from Bio.PDB import MMCIF2Dict
 
 
-BASE_DIR = "ecoli_dataset"
+BASE_DIR = os.path.join("experiment_1000", "ecoli_dataset")
 
 CIF_DIR = os.path.join(BASE_DIR, "cif_files")
 METADATA_DIR = os.path.join(BASE_DIR, "metadata")

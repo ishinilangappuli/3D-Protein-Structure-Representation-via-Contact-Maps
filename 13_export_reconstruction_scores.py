@@ -1,21 +1,14 @@
-"""
-Export a per-protein reconstruction score table.
-
-The composite score is a relative ranking within the successfully reconstructed
-proteins in this run:
-  50% Pearson-correlation percentile (higher is better)
-  50% inverse aligned-RMSD percentile (lower RMSD is better)
-
-This score is NOT an absolute physical quality measure and does not create
-"good/bad" labels. Raw metrics are retained in the output CSV.
-"""
 
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent
-RESULTS_DIR = PROJECT_DIR / "results_ecoli_8A"
+
+EXPERIMENT_DIR = PROJECT_DIR / "experiment_1000"
+
+RESULTS_DIR = EXPERIMENT_DIR / "results_ecoli_8A"
+
 SUMMARY_FILE = RESULTS_DIR / "ecoli_shrec3d_8A_summary.csv"
 OUTPUT_FILE = RESULTS_DIR / "reconstruction_scores.csv"
 

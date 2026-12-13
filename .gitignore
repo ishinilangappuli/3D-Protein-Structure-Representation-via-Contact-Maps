@@ -9,3 +9,13 @@ results_ecoli_8A/reconstructed_coordinates/
 results_ecoli_8A/Copies of 500/
 results_ecoli_8A/3D_visualizations/*
 !results_ecoli_8A/3D_visualizations/3D_visualization_status.csv
+
+# 1,000-protein experiment
+experiment_1000/ecoli_dataset/cif_files/
+experiment_1000/ecoli_dataset/coordinates/
+
+experiment_1000/results_ecoli_8A/contact_maps/
+experiment_1000/results_ecoli_8A/reconstructed_coordinates/
+
+experiment_1000/results_ecoli_8A/3D_visualizations/*
+!experiment_1000/results_ecoli_8A/3D_visualizations/3D_visualization_status.csv

@@ -9,15 +9,19 @@ from matplotlib.cm import ScalarMappable
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-DATASET_DIR = PROJECT_DIR / "ecoli_dataset"
+# Separate 1,000-protein experiment
+EXPERIMENT_DIR = PROJECT_DIR / "experiment_1000"
+
+DATASET_DIR = EXPERIMENT_DIR / "ecoli_dataset"
+
 COORDINATE_DIR = DATASET_DIR / "coordinates"
 METADATA_DIR = DATASET_DIR / "metadata"
 
 VALIDATION_FILE = (
     METADATA_DIR / "ecoli_coordinate_validation_summary.csv"
 )
-OUTPUT_DIR = PROJECT_DIR / "results_ecoli_8A"
 
+OUTPUT_DIR = EXPERIMENT_DIR / "results_ecoli_8A"
 SUMMARY_FILE = (
     OUTPUT_DIR / "ecoli_shrec3d_8A_summary.csv"
 )
