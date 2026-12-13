@@ -17,5 +17,11 @@ experiment_1000/ecoli_dataset/coordinates/
 experiment_1000/results_ecoli_8A/contact_maps/
 experiment_1000/results_ecoli_8A/reconstructed_coordinates/
 
+# Ignore generated 3D visualisations by default
 experiment_1000/results_ecoli_8A/3D_visualizations/*
+
+# Keep the status CSV
 !experiment_1000/results_ecoli_8A/3D_visualizations/3D_visualization_status.csv
+
+# Allow selected example visualisations
+!experiment_1000/results_ecoli_8A/3D_visualizations/selected_examples/
