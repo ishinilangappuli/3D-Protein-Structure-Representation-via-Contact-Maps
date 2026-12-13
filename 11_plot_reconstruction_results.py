@@ -99,31 +99,49 @@ plt.savefig(PLOT_DIR / "03_correlation_vs_RMSD.png", dpi=300)
 plt.show()
 
 
+
+# Ranked RMSD Across Successful Proteins
 rmsd_data = successful.sort_values(
     "Aligned_RMSD_A",
     ascending=True
+).reset_index(drop=True)
+
+rmsd_values = rmsd_data["Aligned_RMSD_A"]
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    range(1, len(rmsd_values) + 1),
+    rmsd_values,
+    linewidth=1.8
 )
 
-plt.figure(figsize=(12, 9))
-
-plt.barh(
-    rmsd_data["Protein"],
-    rmsd_data["Aligned_RMSD_A"]
-)
-
-plt.axvline(
-    successful["Aligned_RMSD_A"].mean(),
+plt.axhline(
+    rmsd_values.mean(),
     linestyle="--",
-    label=f'Mean = {successful["Aligned_RMSD_A"].mean():.2f} Å'
+    label=f"Mean = {rmsd_values.mean():.2f} Å"
 )
 
-plt.xlabel("Aligned RMSD (Å)")
-plt.ylabel("Protein")
-plt.title("Reconstruction Error Across Proteins")
+plt.axhline(
+    rmsd_values.median(),
+    linestyle=":",
+    label=f"Median = {rmsd_values.median():.2f} Å"
+)
+
+plt.xlabel("Proteins ranked by aligned RMSD (lowest to highest)")
+plt.ylabel("Aligned RMSD (Å)")
+plt.title("Aligned RMSD Across Successful Reconstructions")
+
 plt.legend()
+plt.grid(True, alpha=0.25)
 plt.tight_layout()
 
-plt.savefig(PLOT_DIR / "04_RMSD_per_protein.png", dpi=300)
+plt.savefig(
+    PLOT_DIR / "04_RMSD_per_protein.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
 plt.show()
 
 print("\nALL FOUR PLOTS SAVED SUCCESSFULLY.")
